@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Musicland</title>
+<meta name="claude:search" content="Aplicación web en español que pone banda sonora a un libro. Se añade un EPUB o PDF, se elige un capítulo de la lista y la IA lo lee, lo reparte en escenas y compone melodías y armonías que suenan mientras se lee, sobre un paisaje nocturno animado a pantalla completa que respira con la música. Tiene menú mínimo y modo de lectura a oscuras. Banda sonora para leer, reading soundtrack, visualizador musical.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body data-p="portada">
+<canvas id="cielo" aria-hidden="true"></canvas>
+<header><button id="marca">Musicland</button><nav><button id="bcap" hidden>Capítulos</button><button id="bdet" hidden aria-expanded="false" aria-controls="panel">Detalles</button></nav></header>
+<main>
+<section id="portada"><h1>Añade tu libro y elige el capítulo</h1><p>La música nace de lo que ocurre en esas páginas.</p>
+<button class="hot grande" id="adj">Añadir EPUB o PDF</button><p class="nota">También puedes soltarlo aquí. El libro se queda en tu navegador; sólo el capítulo que elijas pasa a la IA.</p>
+<div id="estante"></div>
+<details id="sin"><summary>No tengo el archivo</summary><form id="f"><input id="pide" autocomplete="off" enterkeyhint="go" maxlength="160" aria-label="Libro y capítulo que estás leyendo" placeholder="Libro y capítulo"><button id="poner">Poner música</button></form><div id="ideas"></div></details></section>
+<section id="indice" hidden><h1 id="ltit"></h1><p id="laut"></p><input id="busca" type="search" autocomplete="off" aria-label="Buscar capítulo" placeholder="Buscar capítulo"><p id="lnota" class="nota"></p>
+<form id="pags" hidden><label>De la página <input id="p1" type="number" min="1" inputmode="numeric"></label><label>a la <input id="p2" type="number" min="1" inputmode="numeric"></label><button class="hot">Poner música</button></form><ol id="caps"></ol><button id="quitar" class="hilo">Quitar este libro</button></section>
+<section id="componiendo" hidden><h1 id="ccap"></h1><p id="cpaso" role="status"></p><p class="nota">Suele tardar un par de minutos. Puedes empezar a leer: la música entrará sola.</p><button id="cancela">Cancelar</button></section>
+<section id="escena" hidden><p id="obra"></p><p class="lugar" id="lugar"></p><h1 id="titulo"></h1><p id="hecho"></p></section>
+</main>
+<aside id="panel" hidden aria-label="Detalles de la música"><button id="cierra">Cerrar</button><h2 id="tnombre"></h2><p id="tidea"></p><svg id="pauta" role="img"></svg><p id="datos"></p><p id="porque"></p><p id="fuente"></p><button id="nopasa">Esto no pasa en mi capítulo</button>
+<h2>¿Por dónde vas?</h2><ol id="lista"></ol><label class="ver"><input type="checkbox" id="ver">Mostrar lo que aún no he leído</label>
+<h2>Sonido y ritmo</h2><label>Música<input type="range" id="vm" min="0" max="100" value="85"></label><label>Ambiente<input type="range" id="va" min="0" max="100" value="60"></label><label><span>Tardo unos <b id="minv"></b> minutos en leerlo</span><input type="range" id="min" min="3" max="90"></label><label class="ver"><input type="checkbox" id="auto" checked>Pasar de escena a mi ritmo</label>
+<h2>Fidelidad</h2><div id="fidelidad"></div><p class="nota">Instrumentos: muestras de <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, recortadas y niveladas.</p></aside>
+<footer id="barra" hidden><div id="tira" role="group" aria-label="Escenas del capítulo, según su tensión"></div><div id="mandos"><button class="r" id="ant" aria-label="Escena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14l-10-7z"/></svg></button><button class="r hot" id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M7 4v16l14-8z"/></svg></button><button id="sig">Siguiente escena</button><span id="dice"></span><button id="leer" aria-pressed="false">Leer a oscuras</button></div></footer>
+<div id="aviso" role="status" hidden><p></p><div></div></div>
+<div id="soltar" hidden>Suelta aquí tu libro</div>
+<input type="file" id="arch" accept=".epub,.pdf,application/epub+zip,application/pdf" hidden>
+<script src="js/motor.js"></script><script src="js/libro.js"></script><script src="js/ejemplos.js"></script><script src="js/ia.js"></script><script src="js/escenario.js"></script><script src="js/app.js"></script>
+</body></html>
