@@ -1,0 +1,16 @@
+{
+  "name": "musicland",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Banda sonora fiel al capítulo que estás leyendo",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "prueba": "node --test pruebas/servidor.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

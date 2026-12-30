@@ -18,29 +18,52 @@ Sin archivo también se puede escribir título y capítulo; entonces la comproba
 | --- | --- |
 | `index.html`, `estilo.css` | La página |
 | `js/app.js` | Pantallas, reproducción y mandos |
+| `servidor.mjs`, `js/conexion.js` | Servidor local con la clave, y cómo la página llega a la IA |
 | `js/ejemplos.js` | Tres capítulos preparados a mano |
 | `instrumentos/` | Muestras, un JSON por instrumento |
 | `lib/` | pdf.js 3.11.174 y JSZip 3.10.1 |
 | `pruebas/` | Pruebas de lectura de libros y comprobación |
 
-## Probarlo
+## Abrirlo en tu computador
 
-No hay paso de compilación:
+Necesitas [Node.js](https://nodejs.org) 22 o posterior y una clave de la API de Claude.
 
-```
-python3 -m http.server 8000
-```
+1. Abre la carpeta en VS Code y, en el menú, **Terminal > New Terminal**.
+2. La primera vez:
 
-Abre `http://localhost:8000`. Ahí funcionan los libros, la búsqueda de capítulos y los tres ejemplos.
+   ```
+   npm install
+   cp .env.ejemplo .env
+   ```
 
-**Componer capítulos nuevos necesita la IA**, y hoy esa conexión sólo existe cuando la página se abre como artefacto de Claude (`window.claude`). Para publicarla en una web propia falta un pequeño servidor que guarde la clave y responda a las mismas llamadas `sample.json(...)`.
+3. Crea una clave en [platform.claude.com](https://platform.claude.com), abre `.env` en VS Code, pégala detrás de `ANTHROPIC_API_KEY=` y guarda.
+4. Arranca:
+
+   ```
+   npm start
+   ```
+
+En un Mac se abre solo; si no, entra en `http://localhost:3000`. Para cerrarlo, `Ctrl + C`. Sin clave también funcionan los libros, la búsqueda de capítulos y los tres ejemplos.
+
+Si ya usas la herramienta `ant`, puedes iniciar sesión en vez de crear la clave: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
+
+**La clave** se queda en `.env`, que git ignora. No la pegues en el código ni en un chat: este repositorio es público. El servidor (`servidor.mjs`) sólo atiende a tu computador y nunca entrega ese archivo.
+
+**El costo** va a tu cuenta de la API, aparte de cualquier suscripción de Claude. Tras cada consulta, la terminal muestra una estimación. Conviene fijar un límite de gasto en la consola.
+
+**El modelo** es Claude Opus 5.6 (`MODELO`, en `servidor.mjs`). Si rechaza una petición, la API prueba con otro modelo de Claude. Opus 5.6 exige que Anthropic conserve los datos 30 días.
+
+El servidor es para uso personal. Para abrir Musicland al público harían falta cuentas de usuario y límites de gasto.
 
 Pruebas:
 
 ```
 pip install playwright && playwright install chromium
 python3 pruebas/probar.py
+npm run prueba
 ```
+
+Ninguna gasta dinero: la IA está simulada.
 
 ## Licencias de terceros
 

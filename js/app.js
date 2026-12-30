@@ -9,7 +9,7 @@ const estante = {
   todos() { return this.haz('readonly', s => s.getAll()).then(l => (l || []).sort((a, b) => b.visto - a.visto)) }, poner(l) { return this.haz('readwrite', s => s.put(l)) }, quitar(id) { return this.haz('readwrite', s => s.delete(id)) }
 };
 let P = null, S = 0, motor, pista, sonando = false, avance = 0, ultimo = 0, vistas = 0, turno = 0, notas = [], cambio = 0, libro = null, cap = null, MAX = 170000;
-let sample = null; const conIA = window.claude?.use ? window.claude.use('sample').then(s => sample = s).catch(() => null) : Promise.resolve(null);
+let sample = null; const conIA = conectarIA().then(s => sample = s).catch(() => null);
 const cielo = new Escenario($('cielo'));
 
 // ---------- pantallas ----------
@@ -28,7 +28,7 @@ function aviso(t, botones = []) {
   a.querySelector('div').replaceChildren(...[...botones, ['Cerrar', null]].map(([txt, fn]) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = () => { aviso(''); fn?.() }; return b }));
 }
 const fallo = (e, otra) => aviso(e?.code === 'rate_limited' ? 'La IA ha llegado a su límite por ahora. Prueba dentro de un rato.' : e?.code === 'not_granted' ? 'Para componer, la página necesita tu permiso para usar Claude.' : e?.code === 'prompt_too_large' ? 'Ese capítulo es demasiado largo para leerlo de una vez.' : 'No he podido terminar la banda sonora. ' + (e?.message || ''), [['Volver a intentarlo', otra]]);
-const SIN_IA = 'Aquí no hay conexión con la IA. Abre la página con tu sesión de Claude para componer; mientras, puedes escuchar los capítulos ya preparados.';
+const SIN_IA = (window.claude ? 'Aquí no hay conexión con la IA. Abre la página con tu sesión de Claude para componer' : 'Aquí no hay conexión con la IA. Abre Musicland con «npm start», como explica el README') + '; mientras, puedes escuchar los capítulos ya preparados.';
 
 // ---------- libro ----------
 async function adjuntar(f) {
